@@ -11,7 +11,7 @@ from models import User, Song, ListeningEvent
 
 
 RECENT_THRESHOLD = timedelta(hours=24)
-
+cutoff = datetime.now(timezone.utc) - RECENT_THRESHOLD
 
 def get_friends_listening_now(user_id: str) -> list[dict]:
     """
